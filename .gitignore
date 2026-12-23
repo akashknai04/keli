@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/keli.db
+data/audio/*.wav
+data/audio/*.webm
+data/uploads/

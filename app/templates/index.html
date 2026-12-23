@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>ಪಠ್ಯ ಓದಲು ಸಮಯ ಇಲ್ಲವೇ? <em>ಕೇಳಿ ಕಲಿಯಿರಿ.</em></h1>
+  <p class="lede">ಒಂದು ಅಧ್ಯಾಯ ಅಥವಾ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಹಾಕಿ. Sarvam ಅದನ್ನು ಓದಿ, ಕನ್ನಡದಲ್ಲಿ ಪಾಠ ಮಾಡಿ ಹೇಳುತ್ತದೆ.
+  ನೀವು ಕೇಳಿ, ಬಾಯಿಯಿಂದ ಉತ್ತರಿಸಿ, ತಕ್ಷಣ ಮೌಲ್ಯಮಾಪನ ಪಡೆಯಿರಿ.</p>
+</section>
+
+<section class="card">
+  <form id="upload-form" enctype="multipart/form-data">
+    <label class="field">
+      <span>PDF ಅಥವಾ ಅಧ್ಯಾಯ <small>PDF chapter or notes</small></span>
+      <label class="drop" id="drop">
+        <input type="file" name="file" accept="application/pdf,.txt,.md" id="file">
+        <span class="drop-title">ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ <small>choose a file</small></span>
+        <span class="drop-name" id="fname">PDF · TXT · MD</span>
+      </label>
+    </label>
+    <div class="or">ಅಥವಾ / or</div>
+    <label class="field">
+      <span>ಪಠ್ಯ ಇಲ್ಲಿ ಹಾಕಿ <small>paste the text</small></span>
+      <textarea name="text" rows="5" placeholder="Gradient descent, overfitting, backpropagation..."></textarea>
+    </label>
+    <label class="field">
+      <span>ವಿಷಯ <small>subject (optional)</small></span>
+      <input type="text" name="subject" placeholder="Machine Learning · GATE DA">
+    </label>
+    <button id="go" type="submit">ಪಾಠ ಮಾಡಿ <small>build my lesson</small></button>
+    <p id="status" class="status" hidden></p>
+  </form>
+</section>
+
+{% if lessons %}
+<section>
+  <h2 class="h2">ನಿಮ್ಮ ಪಾಠಗಳು <small>your lessons</small></h2>
+  <ul class="lessons">
+    {% for l in lessons %}
+    <li><a href="/lessons/{{ l.id }}"><strong>{{ l.title }}</strong><span>{{ l.subject or "—" }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="steps">
+  <h2 class="h2">ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ <small>how it works</small></h2>
+  <ol>
+    <li><b>Document AI</b> ಪಠ್ಯವನ್ನು ಓದುತ್ತದೆ — scans, tables, layout ಎಲ್ಲ.</li>
+    <li><b>Sarvam 105B</b> ಪಾಠ ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಕನ್ನಡದಲ್ಲಿ ಬರೆಯುತ್ತದೆ.</li>
+    <li><b>Bulbul v4 Flash</b> ಪಾಠವನ್ನು ಧ್ವನಿಯಾಗಿ ಮಾಡುತ್ತದೆ — ಕನ್ನಡ ಧ್ವನಿ.</li>
+    <li><b>Saaras v4</b> ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಕೇಳಿ ಬರೆಯುತ್ತದೆ, 105B ಅಂಕ ನೀಡುತ್ತದೆ.</li>
+  </ol>
+</section>
+{% endblock %}

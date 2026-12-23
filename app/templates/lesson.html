@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} · ಕೇಳಿ{% endblock %}
+{% block body %}
+<section class="lesson-head">
+  <a class="back" href="/">← ಎಲ್ಲಾ ಪಾಠಗಳು</a>
+  <h1>{{ lesson.title }}</h1>
+  <p class="lede">{{ lesson.summary }}</p>
+  <div class="meta">
+    <span>{{ lesson.subject or "—" }}</span>
+    <span id="score" data-max="{{ progress.max_score }}">ಅಂಕ {{ progress.score }}/{{ progress.max_score }}</span>
+  </div>
+</section>
+
+<section class="sections">
+  {% for s in lesson.sections %}
+  <article class="card section">
+    <h2>{{ loop.index }}. {{ s.heading }}</h2>
+    <div class="player" data-src="{{ s.audio }}">
+      <button class="pp" type="button" aria-label="play">▶</button>
+      <span class="time">0:00</span>
+      <div class="bar"><div class="fill"></div></div>
+    </div>
+    <details><summary>ಪಠ್ಯ ನೋಡಿ <small>show script</small></summary><p>{{ s.script }}</p></details>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="card quiz">
+  <h2 class="h2">ಈಗ ಉತ್ತರಿಸಿ <small>answer out loud</small></h2>
+  <p class="hint">ಪ್ರಶ್ನೆ ಕೇಳಿ → ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ → ನಿಲ್ಲಿಸಿ. ನಿಮ್ಮ ಮಾತು ಪಠ್ಯವಾಗಿ, ನಂತರ ಅಂಕ.</p>
+  <ol class="questions" id="questions" data-lesson="{{ lesson.id }}">
+    {% for q in lesson.questions %}
+    <li class="q" data-index="{{ loop.index0 }}">
+      <p class="qtext">{{ loop.index }}. {{ q.prompt }}</p>
+      <div class="qrow">
+        <button class="ghost" data-play="{{ loop.index0 }}">▶ ಪ್ರಶ್ನೆ ಕೇಳಿ</button>
+        <button class="rec" data-rec="{{ loop.index0 }}">● ಉತ್ತರಿಸಿ</button>
+      </div>
+      {% set a = latest.get(loop.index0) %}
+      <div class="result" data-result="{{ loop.index0 }}" {% if not a %}hidden{% endif %}>
+        {% if a %}
+        <div><span class="verdict v-{{ a.verdict }}">{{ {"correct":"ಸರಿ · correct","partial":"ಭಾಗಶಃ · partial","incorrect":"ತಪ್ಪು · incorrect"}.get(a.verdict, a.verdict) }}</span></div>
+        <p class="said">ನೀವು ಹೇಳಿದ್ದು: {{ a.transcript }}</p>
+        <p>{{ a.feedback }}</p>
+        <p class="said">ಉತ್ತರ: {{ a.model_answer }}</p>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<audio id="qaudio" hidden></audio>
+{% endblock %}

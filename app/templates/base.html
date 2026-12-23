@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ಕೇಳಿ · Keli{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">
+    <span class="mark">ಕೇ</span>
+    <span>
+      <strong>ಕೇಳಿ</strong>
+      <small>Keli · study by ear</small>
+    </span>
+  </a>
+  <span class="pill">{{ lang }}</span>
+</header>
+{% if mock %}<div class="banner">Demo mode: sample lesson, placeholder audio. Set <code>SARVAM_API_KEY</code> for live Sarvam output.</div>{% endif %}
+<main>{% block body %}{% endblock %}</main>
+<footer class="foot">
+  Built on Sarvam Document AI · Sarvam 105B · Bulbul v4 Flash · Saaras v4
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
