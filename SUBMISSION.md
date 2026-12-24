@@ -17,6 +17,14 @@ their reading time is the commute, the walk, the queue. Reading is not available
 Listening is. An audiobook cannot ask you whether you understood, and a quiz app cannot
 hear your answer.
 
+## How the demo was recorded
+
+The run in the video is live end to end against the Sarvam API: no mock mode, no stub,
+no canned lesson. The one thing that is not a person is the learner's voice. The
+recording was made without a human speaker, so the answer you hear is a Bulbul-generated
+Kannada voice fed into the browser's microphone input. Saaras transcribed that audio and
+105B marked it, exactly as it would a real student.
+
 ## What it does
 
 1. Upload a chapter PDF, or paste the text.
