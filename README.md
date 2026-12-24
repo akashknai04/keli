@@ -57,10 +57,6 @@ the interface, not for showing the product working.
 
 Prefer doing it by hand? `make test` runs the suite and `make smoke` runs the live check.
 
-Mock mode serves a hand-written sample lesson, a fixed transcript and a fixed grade,
-with silent placeholder audio, so the whole interface can be walked through offline.
-It never calls Sarvam.
-
 ## Configuration
 
 | Variable | Default | Meaning |
