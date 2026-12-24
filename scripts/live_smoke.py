@@ -37,7 +37,12 @@ def main() -> int:
     print(f"[1/3] 105B wrote the lesson in {t1 - t0:.1f}s: {lesson['title']}")
     print(f"      {len(lesson['sections'])} sections, {len(lesson['questions'])} questions")
 
-    script = lesson["sections"][0]["script"]
+    # Saaras takes 30 seconds of audio per call, so the round trip uses an answer-length
+    # sentence rather than a whole lesson section.
+    script = (
+        "ಓವರ್‌ಫಿಟ್ಟಿಂಗ್ ಎಂದರೆ ಮಾದರಿಯು ತರಬೇತಿ ಡೇಟಾವನ್ನು ಅತಿಯಾಗಿ ಕಲಿತು, ಹೊಸ ಡೇಟಾದಲ್ಲಿ "
+        "ಕೆಟ್ಟದಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದು. ನಿಯಮಿತಗೊಳಿಸುವಿಕೆ ಮತ್ತು ಹೆಚ್ಚು ಡೇಟಾ ಇದನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ."
+    )
     sarvam.tts(script, out, speaker=config.VOICE_LESSON)
     t2 = time.time()
     print(f"[2/3] Bulbul spoke {len(script)} characters in {t2 - t1:.1f}s -> {out} ({out.stat().st_size} bytes)")

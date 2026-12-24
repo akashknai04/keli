@@ -20,7 +20,10 @@ set -a; source .env; set +a; python3 -m uvicorn app.main:app --port 8000
 | 8 | Result appears | "Saaras transcribed what I said, 105B marked it correct or partial, and the feedback is spoken back in Kannada." |
 | 9 | Point at the score chip | "Score per question is kept, and a retry can only improve it." |
 
-To record it for the submission, run live mode with a key that has credits, use OBS or a
+Recorded copy (live run, 25 December 2026):
+https://drive.google.com/file/d/1vVu5YejW4GS7NGd6oaeIvBRM39Rr_aVR/view
+
+To record it again, run live mode with a key that has credits, use OBS or a
 phone screen recording, and keep it under two minutes. Live mode is the only honest one
 to show: mock mode has silent placeholder audio and a fixed transcript, so it demonstrates
 the interface, not the product. If the recording is made before any live run has happened,

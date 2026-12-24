@@ -3,7 +3,7 @@
 **Track:** Resolution: Learn a New Skill
 **Entry:** solo. Akash K N, RNS Institute of Technology, final year AI & ML, graduating August 2027.
 **Repo:** <public GitHub URL goes here once pushed>
-**Demo:** <2-minute video link goes here once recorded live>
+**Demo:** https://drive.google.com/file/d/1vVu5YejW4GS7NGd6oaeIvBRM39Rr_aVR/view (75 seconds, recorded from a live run on 25 December 2026)
 
 ## One line
 
@@ -69,15 +69,24 @@ make test                 # 18 tests, no key, no credits spent
 
 ## Build status, honestly
 
-The app, the API integration, the tests and this text are done. The first live lesson is
-still pending: the Indus account had no credits at build time, so no Bulbul audio has
-been generated yet and no Saaras transcript has come back. `scripts/live_smoke.py` runs
-that first live check in one command.
+Live since 25 December 2026, on the Indus account with hackathon credits. Every one of the
+four products has been exercised against the real API, not a stub:
+
+- Document AI read a chapter PDF end to end (650 characters out of a printed page).
+- Sarvam 105B wrote a three-section Kannada lesson with five questions in about 3 seconds.
+- Bulbul v4 Flash spoke a 163-character Kannada answer in 3.5 seconds.
+- Saaras v4 transcribed that audio back in 2.3 seconds, and 105B graded it "correct".
+- A full run through the browser, with a spoken answer recorded in the page, was marked
+  and returned Kannada feedback.
+
+Two things the live API taught us and the code now handles: Saaras takes at most 30
+seconds of audio per call, so the app stops the recording by itself at 28 seconds and the
+smoke script speaks an answer-length clip rather than a whole section.
 
 ## Before submitting, these still need a human
 
 - [ ] Push the repo publicly (`./push-to-github.sh keli`, signed in as github.com/akashknai04). The leaderboard scans public repos for which Sarvam products the code uses and how many days it has commits.
-- [ ] Run `python3 scripts/live_smoke.py` with credits on the account, then fix anything the live API disagrees with.
-- [ ] Record the two-minute demo in live mode (script in DEMO.md) and put the link above.
+- [x] Run `python3 scripts/live_smoke.py` with credits on the account, then fix anything the live API disagrees with. Done 25 Dec.
+- [x] Record the two-minute demo in live mode (script in DEMO.md) and put the link above. Recorded 25 Dec.
 - [ ] Join the Sarvam Discord, where the final submission form and any extra fields are posted before Dec 30.
 - [ ] Send the leaderboard update form on sarvam.ai/year-end-hackathon with the registered email (akashknai04@gmail.com), and add each progress post made on X or LinkedIn.

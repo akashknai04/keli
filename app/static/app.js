@@ -103,6 +103,11 @@ if (list) {
       recorder.start();
       btn.classList.add('on');
       btn.textContent = '■ ನಿಲ್ಲಿಸಿ';
+      // Saaras transcribes at most 30 seconds per call, so stop by itself just before that.
+      clearTimeout(recorder._maxTimer);
+      recorder._maxTimer = setTimeout(() => {
+        if (recorder && recorder.state === 'recording') recorder.stop();
+      }, 28000);
     } catch (err) {
       const box = $(`[data-result="${i}"]`);
       box.hidden = false;
