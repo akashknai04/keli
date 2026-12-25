@@ -43,12 +43,20 @@ Kannada voice fed into the browser's microphone input. Saaras transcribed that a
 | --- | --- | --- |
 | Document AI (Sarvam Vision) | `POST /doc-ai/v1/job/digitise` + status/results | reads the chapter PDF, page by page, in reading order |
 | Sarvam 105B | `POST /v2/chat/completions` | writes the lesson and questions, then marks the spoken answer |
-| Bulbul v4 Flash | `POST /text-to-speech` | speaks the lesson, the questions and the feedback in Kannada |
+| Bulbul (Sarvam's latest TTS model) | `POST /text-to-speech` | speaks the lesson, the questions and the feedback in Kannada |
 | Saaras v4 | `POST /speech-to-text` | transcribes the student's spoken answer |
 
 Four products, one key, no other AI provider in the loop. Swap any one for an
 English-first model and the product stops working, which is why this is not a wrapper
 around a single call.
+
+## The voice model
+
+The speech model is a configuration value, not hard-coded. This build runs on Sarvam's
+latest TTS model, which the hackathon gave early access to, and falls back to the public
+Bulbul v4 Flash if that model is ever refused, so a clone of this repo always speaks. The
+demo recording was made with Bulbul v4 Flash before the switch; the only difference is the
+voice, and the pipeline is identical.
 
 ## How it is built
 
