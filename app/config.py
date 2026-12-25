@@ -15,6 +15,8 @@ MOCK = os.environ.get("KELI_MOCK", "").lower() in {"1", "true", "yes"}
 
 CHAT_MODEL = os.environ.get("KELI_CHAT_MODEL", "sarvam-105b")
 TTS_MODEL = os.environ.get("KELI_TTS_MODEL", "bulbul:v4-flash")
+# Used once if the configured model is refused (limited-access or preview models expire).
+TTS_FALLBACK_MODEL = os.environ.get("KELI_TTS_FALLBACK_MODEL", "bulbul:v4-flash")
 STT_MODEL = os.environ.get("KELI_STT_MODEL", "saaras:v4")
 
 # Kannada voices on bulbul:v4-flash. See docs: voices are "<name>_<lang>_<persona>".

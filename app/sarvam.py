@@ -106,7 +106,17 @@ def _tts_once(text: str, *, language_code: str, speaker: str, pace: float) -> by
         "output_audio_codec": "wav",
         "enable_preprocessing": True,
     }
-    r = _post("/text-to-speech", json=body)
+    try:
+        r = _post("/text-to-speech", json=body)
+    except SarvamError as exc:
+        # A model the account cannot use right now (a limited-access voice model, an
+        # expired preview, a renamed speaker) must not break the app: fall back to the
+        # public model once, so a clone of this repo always speaks.
+        if exc.status == 400 and config.TTS_MODEL != config.TTS_FALLBACK_MODEL:
+            body["model"] = config.TTS_FALLBACK_MODEL
+            r = _post("/text-to-speech", json=body)
+        else:
+            raise
     data = r.json()
     audios = data.get("audios") or []
     if not audios:
