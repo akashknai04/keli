@@ -2,7 +2,7 @@
 
 **Track:** Resolution: Learn a New Skill
 **Entry:** solo. Akash K N, RNS Institute of Technology, final year AI & ML, graduating August 2027.
-**Repo:** <public GitHub URL goes here once pushed>
+**Repo:** https://github.com/akashknai04/keli
 **Demo:** https://drive.google.com/file/d/1vVu5YejW4GS7NGd6oaeIvBRM39Rr_aVR/view (75 seconds, recorded from a live run on 25 December 2026)
 
 ## One line
