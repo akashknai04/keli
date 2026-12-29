@@ -84,7 +84,7 @@ Prefer doing it by hand? `make test` runs the suite and `make smoke` runs the li
   asks the student to try again.
 - **No secrets in code.** The key is read from the environment only.
 
-## First live run
+## Live check
 
 ```bash
 set -a; source .env; set +a
@@ -116,9 +116,9 @@ right and only the key is missing.
 
 ## Limits
 
-- Live calls have not been run end to end: no API key was available while building, so
-  the first live lesson is the first real test of Bulbul's Kannada voice on this text and
-  of Saaras on a real Kannada answer.
+- Every product has been exercised against the live API: Document AI on a printed PDF,
+  105B writing lessons, Bulbul speaking them and Saaras transcribing a spoken answer.
+  See SUBMISSION.md for what was run and when.
 - One lesson covers up to 12,000 characters of source, roughly a chapter section.
 - The STT endpoint takes clips up to 30 seconds, so answers are short by design.
 - Progress lives in SQLite on the machine that runs it; there are no accounts yet.
