@@ -50,6 +50,13 @@ def init() -> None:
         conn.executescript(SCHEMA)
 
 
+def count_lessons_since(ts: float) -> int:
+    """How many lessons were created since `ts`, for the daily cap."""
+    with db() as conn:
+        row = conn.execute("SELECT COUNT(*) AS n FROM lessons WHERE created_at >= ?", (ts,)).fetchone()
+    return int(row["n"])
+
+
 def save_lesson(lesson_id: str, lesson: dict, *, subject: str, source_chars: int,
                 source_kind: str) -> None:
     with db() as conn:

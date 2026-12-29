@@ -6,13 +6,16 @@ loud -> Saaras transcribes -> 105B marks it and Bulbul speaks the feedback.
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import io
+import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -30,6 +33,62 @@ app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")
 
 UPLOAD_DIR = config.DATA_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+GATE_COOKIE = "keli_pass"
+
+
+def _pass_token() -> str:
+    return hashlib.sha256(config.ACCESS_CODE.encode()).hexdigest()
+
+
+def _unlocked(request: Request) -> bool:
+    if not config.ACCESS_CODE:
+        return True
+    return hmac.compare_digest(request.cookies.get(GATE_COOKIE, ""), _pass_token())
+
+
+@app.middleware("http")
+async def access_gate(request: Request, call_next):
+    """When KELI_ACCESS_CODE is set, nothing is served without the code."""
+    path = request.url.path
+    open_paths = {"/unlock", "/healthz", "/favicon.ico"}
+    if _unlocked(request) or path in open_paths or path.startswith("/static"):
+        return await call_next(request)
+    if path.startswith("/api/"):
+        return JSONResponse({"detail": "locked"}, status_code=401)
+    return RedirectResponse("/unlock", status_code=303)
+
+
+UNLOCK_HTML = """<!doctype html><html lang="kn"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keli</title>
+<style>body{background:#141317;color:#f4f1ea;font-family:system-ui,sans-serif;display:grid;
+place-items:center;height:100vh;margin:0}form{background:#1d1c22;padding:2rem;border-radius:14px;
+width:min(90vw,22rem)}h1{margin:0 0 .4rem;font-size:1.3rem}p{color:#b9b3a7;font-size:.9rem}
+input{width:100%;padding:.7rem;border-radius:8px;border:1px solid #3a3742;background:#141317;
+color:#fff;font-size:1rem;margin:.8rem 0}button{width:100%;padding:.7rem;border:0;border-radius:8px;
+background:#e8a33d;color:#20180c;font-weight:600;font-size:1rem}</style>
+<h1>ಕೇಳಿ · Keli</h1><p>Enter the access code from the submission.</p>
+<form method="post" action="/unlock"><input name="code" autocomplete="off" autofocus
+placeholder="access code"><button type="submit">Open</button></form></html>"""
+
+
+@app.get("/unlock", response_class=HTMLResponse)
+def unlock_page():
+    return HTMLResponse(UNLOCK_HTML)
+
+
+@app.post("/unlock")
+def unlock(code: str = Form(default="")):
+    if config.ACCESS_CODE and hmac.compare_digest(code.strip(), config.ACCESS_CODE):
+        response = RedirectResponse("/", status_code=303)
+        response.set_cookie(
+            GATE_COOKIE, _pass_token(), max_age=60 * 60 * 24 * 30,
+            httponly=True, samesite="lax",
+        )
+        return response
+    return HTMLResponse(UNLOCK_HTML.replace("Enter the access code from the submission.",
+                                            "Wrong code, try again."), status_code=401)
 
 
 def _audio(name: str) -> Path:
@@ -99,6 +158,13 @@ async def create_lesson(
     text: str = Form(default=""),
     subject: str = Form(default=""),
 ):
+    used = store.count_lessons_since(time.time() - 24 * 60 * 60)
+    if used >= config.DAILY_LESSON_CAP:
+        raise HTTPException(
+            429,
+            "ಇಂದಿನ ಪಾಠಗಳ ಮಿತಿ ಮುಗಿದಿದೆ · the daily lesson limit for this demo has been reached. "
+            "Try again tomorrow, or run it locally from the repo.",
+        )
     source_text, kind = _read_source(file, text)
     lesson_id = uuid.uuid4().hex[:12]
 

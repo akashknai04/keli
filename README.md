@@ -57,6 +57,18 @@ the interface, not for showing the product working.
 
 Prefer doing it by hand? `make test` runs the suite and `make smoke` runs the live check.
 
+
+## Public demo deployment
+
+A public deployment should never expose the API key to strangers. Set `KELI_ACCESS_CODE`
+and the app asks for it once, then keeps it in a cookie; set `KELI_DAILY_LESSON_CAP` to
+cap how many lessons can be built in a rolling 24 hours. Both are optional and off by
+default, which is what local use wants.
+
+```bash
+KELI_ACCESS_CODE=some-code KELI_DAILY_LESSON_CAP=25 ./run.sh
+```
+
 ## Configuration
 
 | Variable | Default | Meaning |

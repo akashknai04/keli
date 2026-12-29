@@ -26,6 +26,14 @@ VOICE_FEEDBACK = os.environ.get("KELI_VOICE_FEEDBACK", "chaitra_kn_narration")
 LESSON_LANG = os.environ.get("KELI_LESSON_LANG", "kn-IN")
 LESSON_LANG_NAME = {"kn-IN": "Kannada", "hi-IN": "Hindi", "en-IN": "English"}
 
+# A public deployment should not let strangers spend the API key. Set KELI_ACCESS_CODE
+# and the app asks for it once, then remembers it in a cookie. Empty means no gate,
+# which is what local use wants.
+ACCESS_CODE = os.environ.get("KELI_ACCESS_CODE", "").strip()
+# Hard ceiling on lessons built per rolling 24 hours, so a leaked code cannot drain
+# the account.
+DAILY_LESSON_CAP = int(os.environ.get("KELI_DAILY_LESSON_CAP", "40"))
+
 MAX_SOURCE_CHARS = int(os.environ.get("KELI_MAX_SOURCE_CHARS", "12000"))
 QUESTIONS_PER_LESSON = int(os.environ.get("KELI_QUESTIONS", "5"))
 
